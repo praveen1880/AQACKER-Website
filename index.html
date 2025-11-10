@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQACKER - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">AQACKER</a>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact US</a></li>
+                <li class="search-cart">
+                    <input type="checkbox" id="searchToggle" class="search-toggle">
+                    <label for="searchToggle" class="search-toggle-label">🔍</label>
+                    <input type="text" id="searchBox" class="search-box" placeholder="Search products...">
+                    <a href="cart.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <img src="images/banner.jpg" alt="AQACKER Banner" class="banner" onerror="this.src='https://via.placeholder.com/1200x400?text=AQACKER+Banner'">
+
+        <section class="brand-intro">
+            <div class="container">
+                <h2>Welcome to AQACKER</h2>
+                <p>At AQACKER, we believe that style should never compromise comfort. Our collection of oversized t-shirts is designed for those who value both fashion and comfort. Each piece is carefully crafted with premium materials to ensure you stay comfortable, stay stylish, and stay AQACKER.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div id="productsContainer" class="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+
+        <section class="instagram-section">
+            <div class="container">
+                <h2>Follow Us on Instagram</h2>
+                <p>Stay updated with our latest collections and style tips</p>
+                <a href="https://instagram.com/aqacker" target="_blank" class="instagram-link" rel="noopener noreferrer">@aqacker</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About AQACKER</h3>
+                <p>Your trusted source for comfortable and stylish clothing. Stay comfortable. Stay stylish. Stay AQACKER.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="shop.html">Shop Full Width</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Information</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#terms">Terms and Conditions</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#shipping">Shipping Policy</a></li>
+                    <li><a href="#refund">Refund and Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 AQACKER™. All rights reserved. Stay comfortable. Stay stylish. Stay AQACKER.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

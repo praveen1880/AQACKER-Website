@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQACKER - Blog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">AQACKER</a>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact US</a></li>
+                <li class="search-cart">
+                    <input type="checkbox" id="searchToggle" class="search-toggle">
+                    <label for="searchToggle" class="search-toggle-label">🔍</label>
+                    <input type="text" id="searchBox" class="search-box" placeholder="Search products...">
+                    <a href="cart.html" class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="blog-container">
+            <div class="blog-header">
+                <h1>AQACKER Blog</h1>
+                <p>Stay updated with fashion tips, style guides, and latest news</p>
+            </div>
+            <div id="blogContainer" class="blog-posts">
+                <!-- Blog posts will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About AQACKER</h3>
+                <p>Your trusted source for comfortable and stylish clothing. Stay comfortable. Stay stylish. Stay AQACKER.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="shop.html">Shop Full Width</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Information</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#terms">Terms and Conditions</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#shipping">Shipping Policy</a></li>
+                    <li><a href="#refund">Refund and Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 AQACKER™. All rights reserved. Stay comfortable. Stay stylish. Stay AQACKER.</p>
+        </div>
+    </footer>
+
+    <script src="js/blog.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Handle blog post view
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#post-')) {
+                const postId = hash.replace('#post-', '');
+                showBlogPost(postId);
+            }
+        });
+
+        function showBlogPost(postId) {
+            const post = blogManager.getPost(postId);
+            if (post) {
+                const container = document.getElementById('blogContainer');
+                container.innerHTML = `
+                    <a href="blog.html" class="back-link">← Back to Blog</a>
+                    <article class="single-post">
+                        <img src="${post.image}" alt="${post.title}" onerror="this.src='https://via.placeholder.com/800x400'">
+                        <div class="blog-content">
+                            <h2>${post.title}</h2>
+                            <div class="blog-meta">
+                                <span>By ${post.author}</span>
+                                <span>${new Date(post.date).toLocaleDateString()}</span>
+                            </div>
+                            <p>${post.content}</p>
+                        </div>
+                    </article>
+                `;
+            }
+        }
+
+        // Check if we need to show a single post
+        if (window.location.hash.startsWith('#post-')) {
+            const postId = window.location.hash.replace('#post-', '');
+            showBlogPost(postId);
+        }
+    </script>
+</body>
+</html>
+
